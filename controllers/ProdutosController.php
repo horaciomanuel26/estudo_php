@@ -40,7 +40,38 @@
         
 
     }
+
+    #cadastrar um novo produto e adicionar no arey
+
+    function adicionar($produtos, $nome, $stock, $preco){
+
+        $produtos[] = [
+            "id" => count($produtos) + 1,
+            "nome" => $nome,
+            "stock" => $stock,
+            "preco_uni" => $preco
+        ];
+
+        return $produtos;
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+        $nome = trim($_POST["nome"] ?? "");
+        $stock = $_POST["stock"] ?? 0;
+        $preco = $_POST["preco"] ?? 0;
+
+        if ($nome !== "") {
+
+            $produtos = adicionar(
+                $produtos,
+                $nome,
+                $stock,
+                $preco
+            );
+        }
+    }
+    #$produtos = adicionar($produtos,$nome,$stock,$preco);
     
     $resultados = listarproduto($produtos,$produto_pesquisado);
-    #var_dump ($resultados)
 ?>

@@ -6,16 +6,16 @@
     <section class="principal">
       <div class="topo">
         <form action="index.php" method="GET">
-          <input
+          <div class="pesquisar_form">
+            <input
             type="search"
             id="pesquisa"
             name="pesquisa"
             placeholder="Pesquisar produto"
             value="<?= htmlspecialchars($produto_pesquisado ?? '') ?>"
             aria-label="Pesquisar produto">
-          <button type="submit">
-            Pesquisar
-          </button>
+            <button type="submit">Pesquisar</button>
+          </div>
         </form>
       </div>
 
@@ -49,18 +49,18 @@
 
     <aside class="lateral">
       <h2>Novo produto</h2>
-      <form id="formProduto" autocomplete="off">
+      <form id="formProduto" autocomplete="off" action="index.php" method="POST">
         <div class="campo">
           <label for="nome">Nome</label>
-          <input type="text" id="nome" required>
+          <input type="text" id="nome" name="nome" required>
         </div>
         <div class="campo">
           <label for="stock">Stock</label>
-          <input type="number" id="stock" min="0" step="1" required>
+          <input type="number" id="stock" min="0" step="1" name="stock" required>
         </div>
         <div class="campo">
           <label for="preco">Preço unitário (Kz)</label>
-          <input type="number" id="preco" min="0" step="any" required>
+          <input type="number" id="preco" min="0" step="any" name="preco" required>
         </div>
         <p class="total-prev" id="totalPrev">Total no stock: 0 Kz</p>
         <button class="btn-novo" type="submit">Guardar produto</button>
